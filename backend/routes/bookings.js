@@ -20,10 +20,12 @@ router.post('/:id/review', protect, isHomeowner, [
         errors: errors.array()
       });
     }
+    
 
     const bookingId = req.params.id;
     const { rating, comment } = req.body;
     const userId = req.user.id;
+    
 
     // Get booking and check status
     const [bookings] = await pool.query('SELECT * FROM bookings WHERE id = ?', [bookingId]);
